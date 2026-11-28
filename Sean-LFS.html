@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sean-LFS 2026.11 — Custom Linux From Scratch Distribution</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #2ea043;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-secondary {
+      background: #21262d;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 0.65rem; color: var(--accent); }
+    ul { padding-left: 1.2rem; color: var(--muted); }
+    li { margin-bottom: 0.35rem; }
+    li strong { color: var(--text); }
+    pre {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      color: #c9d1d9;
+      margin-top: 0.65rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Release 2026.11 • x86_64 Multilib</span>
+      <h1>Sean-LFS Desktop Linux</h1>
+      <p class="subtitle">
+        A custom-built Linux From Scratch (LFS / BLFS) desktop operating system compiled from source with Linux 6.18.10, GNOME 50, PipeWire, and AMD RDNA 3 / Vulkan gaming support.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://sourceforge.net/projects/sean-lfs/" target="_blank">Download ISO (2026.11)</a>
+        <a class="btn btn-secondary" href="https://github.com" target="_blank">View Source &amp; Build Docs on GitHub</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Core System Stack</h2>
+        <ul>
+          <li><strong>Kernel:</strong> Linux 6.18.10 (amdgpu, ntsync, TCP BBR, SquashFS Zstd, OverlayFS)</li>
+          <li><strong>Desktop:</strong> GNOME 50 (Wayland) + GDM</li>
+          <li><strong>Audio:</strong> PipeWire + WirePlumber + 32-bit PulseAudio bridge</li>
+          <li><strong>Toolchain:</strong> GCC 15, Rust 1.93, OpenJDK 21, Qt 6, pacman/makepkg</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Hardware Requirements</h2>
+        <ul>
+          <li><strong>CPU:</strong> 64-bit x86_64 with AVX2 / BMI2 support</li>
+          <li><strong>GPU:</strong> DRM/KMS graphics (AMD Radeon / Intel)</li>
+          <li><strong>RAM:</strong> 4 GB minimum (8 GB+ recommended)</li>
+          <li><strong>Storage:</strong> 20 GB minimum for disk installation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h2>Verify &amp; Boot Live Media</h2>
+      <p style="color: var(--muted);">Verify the downloaded ISO checksum before writing to USB or copying onto a Ventoy drive (boot in normal mode):</p>
+      <pre>sha256sum -c Sean-LFS-2026.11-x86_64.iso.sha256</pre>
+      <p style="color: var(--muted); margin-top: 0.75rem;">
+        <strong>Live Session Login:</strong> User <code>seanh</code> &bull; Root access via <code>su -</code> Password: <code>1002</code>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>About the Builder</h2>
+      <p style="color: var(--muted);">
+        Built from scratch by <strong>Sean</strong> (CompTIA Tech+ Certified) to master Linux kernel configuration, systemd service orchestration, graphics/audio stacks, and live boot media engineering. View more projects at
+        <a href="https://github.com" target="_blank">://github.com</a>.
+      </p>
+    </div>
+
+    <footer>
+      Sean-LFS &bull; Built from source on x86_64 &bull; <a href="https://github.com">GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
