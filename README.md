@@ -32,7 +32,7 @@ A custom-compiled, systemd-based Linux distribution built from source following 
 
 ### 2. Installing to Disk
 Once booted into the Live GNOME desktop:
-1. Open **Terminal** and switch to root (`su -`).
+1. Open **Terminal** and switch to root (`su -`). (Password is 1002)
 2. Launch the interactive installer:
    ```bash
    install-sean-lfs
